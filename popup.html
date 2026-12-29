@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Papers I've read</title>
+<style>
+  body { font: 13px/1.45 Arial, sans-serif; margin: 0; width: 400px; color: #222; }
+  header { background: #1a3d8f; color: #fff; padding: 10px 12px; }
+  header h1 { font-size: 15px; margin: 0; }
+  header p { margin: 2px 0 0; font-size: 12px; opacity: .85; }
+  .tools { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #e3e7ef; }
+  .tools input[type=search] { flex: 1; font: inherit; padding: 4px 8px; border: 1px solid #b8c4dc; border-radius: 5px; }
+  button, .filebtn { font: inherit; font-size: 12px; border: 1px solid #b8c4dc; background: #fff; border-radius: 5px; padding: 4px 8px; cursor: pointer; }
+  button:hover, .filebtn:hover { background: #e8eefc; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 380px; overflow-y: auto; }
+  li { padding: 8px 12px; border-bottom: 1px solid #f0f2f6; display: flex; gap: 8px; align-items: flex-start; }
+  li .t { flex: 1; }
+  li a { color: #1a0dab; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  li .m { color: #666; font-size: 11px; margin-top: 2px; }
+  li button { flex: none; }
+  .empty { padding: 24px 12px; color: #666; text-align: center; }
+  footer { display: flex; gap: 6px; padding: 8px 12px; border-top: 1px solid #e3e7ef; flex-wrap: wrap; }
+  footer .danger { color: #a50e0e; border-color: #f4c2bd; margin-left: auto; }
+  .msg { padding: 0 12px 8px; font-size: 12px; color: #137333; min-height: 0; }
+</style></head>
+<body>
+  <header><h1>Papers I've read</h1><p id="count">Loading…</p></header>
+  <div class="tools"><input type="search" id="q" placeholder="Search your read list"></div>
+  <ul id="list"></ul>
+  <footer>
+    <button id="export" title="Download your read list as a JSON file">Export</button>
+    <label class="filebtn" title="Load a read list exported before">Import<input type="file" id="import" accept=".json,application/json" hidden></label>
+    <button id="clear" class="danger">Clear all</button>
+  </footer>
+  <div class="msg" id="msg"></div>
+  <script src="popup.js"></script>
+</body></html>

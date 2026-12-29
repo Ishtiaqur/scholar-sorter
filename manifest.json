@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Scholar Sorter",
+  "version": "1.1.1",
+  "description": "Sort Google Scholar results by citations or year, see which papers are free, filter by publisher, and hide papers you've already read.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://scholar.google.com/*",
+        "https://scholar.google.co.uk/*",
+        "https://scholar.google.ca/*",
+        "https://scholar.google.com.au/*",
+        "https://scholar.google.co.in/*",
+        "https://scholar.google.de/*",
+        "https://scholar.google.fr/*",
+        "https://scholar.google.es/*",
+        "https://scholar.google.it/*",
+        "https://scholar.google.co.jp/*",
+        "https://scholar.google.com.br/*",
+        "https://scholar.google.com.hk/*",
+        "https://scholar.google.com.sg/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Scholar Sorter \u2013 papers I've read",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}
